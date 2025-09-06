@@ -1,0 +1,111 @@
+-- GUI Script
+-- Dibuat kecil, kiri atas, pinggiran rata (rounded)
+
+local player = game.Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = PlayerGui
+ScreenGui.Name = "safaatUI"
+ScreenGui.ResetOnSpawn = false
+
+-- Fungsi buat pinggiran rata
+local function makeRounded(ui, radius)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = ui
+end
+
+-- Frame Utama
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 180, 0, 130)
+MainFrame.Position = UDim2.new(0, 10, 0, 10)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+makeRounded(MainFrame, 8)
+
+-- Judul
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 25)
+Title.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Title.Text = "Etoh incremental - forgot"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.SourceSansBold
+Title.Parent = MainFrame
+makeRounded(Title, 8)
+
+-- Tombol inf xp
+local WinsButton = Instance.new("TextButton")
+WinsButton.Size = UDim2.new(1, -20, 0, 22)
+WinsButton.Position = UDim2.new(0, 10, 0, 65)
+WinsButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+WinsButton.Text = "inf xp"
+WinsButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+WinsButton.Font = Enum.Font.SourceSans
+WinsButton.TextScaled = true
+WinsButton.Parent = MainFrame
+makeRounded(WinsButton, 6)
+
+-- Tombol testing
+local AutoRebirth = Instance.new("TextButton")
+AutoRebirth.Size = UDim2.new(1, -20, 0, 22)
+AutoRebirth.Position = UDim2.new(0, 10, 0, 95)
+AutoRebirth.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+AutoRebirth.Text = "inf cash"
+AutoRebirth.TextColor3 = Color3.fromRGB(255, 255, 255)
+AutoRebirth.Font = Enum.Font.SourceSansBold
+AutoRebirth.TextScaled = true
+AutoRebirth.Parent = MainFrame
+makeRounded(AutoRebirth, 6)
+
+-- Label YouTube
+local YTLabel = Instance.new("TextLabel")
+YTLabel.Size = UDim2.new(1, -10, 0, 20)
+YTLabel.Position = UDim2.new(0, 5, 0, 120)
+YTLabel.BackgroundTransparency = 1
+YTLabel.Text = "YouTube: KUINI IS ME"
+YTLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+YTLabel.TextScaled = true
+YTLabel.Font = Enum.Font.SourceSansItalic
+YTLabel.Parent = MainFrame
+
+-- Event tombol
+WinsButton.MouseButton1Click:Connect(function()
+	-- Script untuk Tickets
+	local args1 = {
+		"Tickets",
+		"100000000003003300300303030030330300303030030303030300303003030030030003038383838838383838383838838383838388383838388383838388383838383830001001010100101010010101010100101010101010100101010101010010101010101010100101010101010010101010101010010101001010101010010101010101001010101010100101010010101010101001010101001010101010100100.7386739880529185e8",
+		false,
+		false,
+		"fnh34gcvm"
+	}
+	game:GetService("ReplicatedStorage"):WaitForChild("ChangeCash"):FireServer(unpack(args1))
+
+	-- Script untuk XP
+	local args2 = {
+		"XP",
+		"4828747388372389373639383628262628363836383636393726383926383868273946293736282736392737387510010100110188383792839384739387.486439554406895e3",
+		false,
+		false,
+		"fnh34gcvm"
+	}
+	game:GetService("ReplicatedStorage"):WaitForChild("ChangeCash"):FireServer(unpack(args2))
+
+	print("inf xp dijalankan!")
+end)
+
+AutoRebirth.MouseButton1Click:Connect(function()
+	-- args buat ChangeCash
+	local args = {
+		"Tickets",
+		"10000000000300330030030303003033030030303003030303030030300303003003000303838383883838383838383883838383838838383838838383838838383838383000100101010010101001010101010010101010101010010101010101001010101010101010010101010101101010101000101001010101010100100.7386739880529185e8",
+		false,
+		false,
+		"fnh34gcvm"
+	}
+	game:GetService("ReplicatedStorage"):WaitForChild("ChangeCash"):FireServer(unpack(args))
+	
+	print("inf cash dijalankan!")
+end)
